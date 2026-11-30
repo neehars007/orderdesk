@@ -29,13 +29,10 @@ public class OrderController {
 
     @GetMapping
     public List<Order> all(@RequestParam(required = false) String symbol) {
-        List<Order> orders = store.findAll();
         if (symbol == null) {
-            return orders;
+            return store.findAll();
         }
-        return orders.stream()
-                .filter(o -> o.symbol().equalsIgnoreCase(symbol))
-                .toList();
+        return store.findBySymbol(symbol.trim());
     }
 
     @GetMapping("/buys")
