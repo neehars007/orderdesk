@@ -1,5 +1,7 @@
 package com.tradingapp.orderdesk.order;
 
+import org.springframework.stereotype.Service;
+
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.List;
@@ -7,6 +9,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+
+@Service
 public class OrderAnalytics {
 
     // 1. Only BUY orders
@@ -38,4 +42,5 @@ public class OrderAnalytics {
     public List<Order> sortedByNotionalDesc(List<Order> orders) {
         return orders.stream().sorted(Comparator.comparing(Order::notional).reversed()).toList();
     }
+
 }
