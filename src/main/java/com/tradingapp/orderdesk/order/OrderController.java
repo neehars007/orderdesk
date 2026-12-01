@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.security.Principal;
 import java.util.List;
 
 @RestController
@@ -48,9 +49,10 @@ public class OrderController {
     }
 
     @PostMapping
-    public ResponseEntity<Order> create(@RequestBody CreateOrderRequest req) {
+    public ResponseEntity<Order> create(@RequestBody CreateOrderRequest req, Principal principal) {
+        String trader = principal.getName();
         Order candidate = new Order(0, req.symbol(), req.side(), req.quantity(),
-                req.price(), req.trader());
+                req.price(), trader);
 
         if (!priceCheck.isPriceReasonable(candidate)) {
             throw new OrderRejectedException("Price " + req.price()
@@ -58,7 +60,7 @@ public class OrderController {
         }
 
         Order saved = store.save(req.symbol(), req.side(), req.quantity(),
-                req.price(), req.trader());
+                req.price(), trader);
         return ResponseEntity.created(URI.create("/api/orders/" + saved.id())).body(saved);
     }
 
